@@ -1,10 +1,10 @@
 # AGENTS.md
 
-Infra-only repo for the supply-chain-ops project. No application code, tests, or lint tooling here.
+Infra-only repo for the breezystall project. No application code, tests, or lint tooling here.
 
 ## Structure
 
-- `docker-compose.yml` — currently defines only a Postgres 17 service (`postgres:17`, container `supply-chain-postgres`), with a named volume `postgres_data` for persistence.
+- `docker-compose.yml` — currently defines only a Postgres 17 service (`postgres:17`, container `breezystall-postgres`), with a named volume `postgres_data` for persistence.
 - `postgres/init.sql` — empty placeholder; intended for first-boot schema init (mounted via docker-entrypoint-initdb.d when wired up).
 - `nginx/nginx.conf`, `redis/redis.conf`, `scripts/init.sh` — empty placeholders, not yet used by compose.
 - `.env` supplies `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_PORT` (copy from `.env.example`). `.env` is gitignored — never commit it.

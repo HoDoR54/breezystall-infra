@@ -1,7 +1,7 @@
 services:
   postgres:
     image: postgres:17
-    container_name: supply-chain-postgres
+    container_name: breezystall-postgres
     restart: unless-stopped
 
     environment:
