@@ -1,7 +1,7 @@
 # AGENTS.md
 
 Runtime stack for BreezyStall — compose-only, no application code. Pulls prebuilt
-images from GHCR (`ghcr.io/hodorr54/...`); nothing is built here.
+images from GHCR (`ghcr.io/hodor54/...`); nothing is built here.
 
 ## Structure
 

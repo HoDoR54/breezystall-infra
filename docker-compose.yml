@@ -19,7 +19,7 @@ services:
       retries: 12
 
   backend:
-    image: ghcr.io/hodorr54/breezystall-backend:latest
+    image: ghcr.io/hodor54/breezystall-backend:latest
     container_name: breezystall-backend
     restart: unless-stopped
 
@@ -33,17 +33,17 @@ services:
         condition: service_healthy
 
   admin-dashboard:
-    image: ghcr.io/hodorr54/breezystall-admin-dashboard:latest
+    image: ghcr.io/hodor54/breezystall-admin-dashboard:latest
     container_name: breezystall-admin-dashboard
     restart: unless-stopped
 
   tenant-app:
-    image: ghcr.io/hodorr54/breezystall-tenant-app:latest
+    image: ghcr.io/hodor54/breezystall-tenant-app:latest
     container_name: breezystall-tenant-app
     restart: unless-stopped
 
   landing:
-    image: ghcr.io/hodorr54/breezystall-landing:latest
+    image: ghcr.io/hodor54/breezystall-landing:latest
     container_name: breezystall-landing
     restart: unless-stopped
 

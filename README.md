@@ -2,7 +2,7 @@
 
 Runtime stack for BreezyStall: Postgres, backend API, and the three frontends
 behind a single nginx. All application images come from GHCR
-(`ghcr.io/hodorr54/...`) — nothing is built here.
+(`ghcr.io/hodor54/...`) — nothing is built here.
 
 ## Run
 
