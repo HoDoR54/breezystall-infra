@@ -32,15 +32,30 @@ services:
       postgres:
         condition: service_healthy
 
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8080/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 60s
+
   admin-dashboard:
     image: ghcr.io/hodor54/breezystall-admin-dashboard:latest
     container_name: breezystall-admin-dashboard
     restart: unless-stopped
 
+    depends_on:
+      backend:
+        condition: service_healthy
+
   tenant-app:
     image: ghcr.io/hodor54/breezystall-tenant-app:latest
     container_name: breezystall-tenant-app
     restart: unless-stopped
+
+    depends_on:
+      backend:
+        condition: service_healthy
 
   landing:
     image: ghcr.io/hodor54/breezystall-landing:latest
@@ -49,6 +64,10 @@ services:
 
     environment:
       BACKEND_URL: http://backend:8080
+
+    depends_on:
+      backend:
+        condition: service_healthy
 
   nginx:
     image: nginx:alpine
